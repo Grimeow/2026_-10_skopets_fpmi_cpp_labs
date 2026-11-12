@@ -1,0 +1,19 @@
+11/12/26 18:33:55 | opening file "input.txt"
+11/12/26 18:33:55 | file "input.txt" has been opened successfully
+11/12/26 18:33:55 | reading lines from "input.txt"
+11/12/26 18:33:55 | got line: "bs vee.f3235fsgesglpesgm  c dowajafafnss"
+11/12/26 18:33:55 | got line: "gjsp wjfeaf..g, .]e;f/w462alewae"
+11/12/26 18:33:55 | got line: "gkrsjf f46oeajpea"
+11/12/26 18:33:55 | got line: " jgoek okekgpak,4 45455"
+11/12/26 18:33:55 | sort the words in ascending order
+11/12/26 18:33:55 | found line "c bs vee dowajafafnss f3235fsgesglpesgm"
+11/12/26 18:33:55 | sort the words in ascending order
+11/12/26 18:33:55 | found line "g ]e;f gjsp wjfeaf w462alewae"
+11/12/26 18:33:55 | sort the words in ascending order
+11/12/26 18:33:55 | found line "gkrsjf f46oeajpea"
+11/12/26 18:33:55 | sort the words in ascending order
+11/12/26 18:33:55 | found line "4 45455 jgoek okekgpak"
+11/12/26 18:33:55 | opening file "output.txt"
+11/12/26 18:33:55 | file "output.txt" has been opened successfully
+11/12/26 18:33:55 | writing result to "output.txt"
+11/12/26 18:33:55 | program has ended with code 0
