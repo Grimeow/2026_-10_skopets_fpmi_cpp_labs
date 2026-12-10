@@ -3,6 +3,8 @@
 #include <cstdint>
 #include <iostream>
 #include <iterator>
+#include <utility>
+#include <initializer_list>
 
 class ForwardList {
 
@@ -16,6 +18,7 @@ private:
     };
 
     class ForwardListIterator {
+        friend class ForwardList;
     public:
         using iterator_category = std::forward_iterator_tag;
         using difference_type = std::ptrdiff_t;
@@ -40,7 +43,7 @@ private:
         }
 
         bool operator==(const ForwardListIterator& other) const {
-            // your code goes here
+            return position_ == other.position_; //сравнение двух итераторов
         }
 
         bool operator!=(const ForwardListIterator& other) const {
@@ -83,9 +86,9 @@ public:
     // 4) before_begin, cbefore_begin
     // see https://cppreference.com/cpp/container/forward_list/before_begin
     // for more details
-    Iterator before_begin();
-    ConstIterator before_begin() const;
-    ConstIterator cbefore_begin() const;
+    Iterator before_begin() noexcept;
+    ConstIterator before_begin() const noexcept;
+    ConstIterator cbefore_begin() const noexcept;
 
     // other methods
 
@@ -138,7 +141,7 @@ public:
     // see
     // https://cppreference.com/cpp/container/forward_list/splice_after
     // for more details
-    //
+    // 
     // overload (1)
     void SpliceAfter(ConstIterator /*pos*/, ForwardList& /*other*/);
     // overload (3)
@@ -148,5 +151,7 @@ public:
                      ConstIterator /*last*/);
 
 private:
+    Node* before_head_ = new Node(0);
+    size_t size_ = 0;
     // your code goes here
 };
