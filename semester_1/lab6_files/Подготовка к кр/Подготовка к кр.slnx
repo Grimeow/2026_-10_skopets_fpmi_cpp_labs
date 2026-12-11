@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="D:/2026_-10_skopets_fpmi_cpp_labs/semester_1/lab6_files/Подготовка к кр/task1/task1.vcxproj" Id="b0d0cced-2443-43b7-8792-30638ee2f828" />
+  <Project Path="var1/var1.vcxproj" Id="890ba0da-5a52-4f6a-a4bb-2d4f81b8f3a8" />
+  <Project Path="var2/var2.vcxproj" Id="4549d336-cd73-4314-b09f-a3766f61cf34" />
+  <Project Path="var3/var3.vcxproj" Id="4390b200-7e16-4c6c-bcd9-423572a17d6d" />
+  <Project Path="var6/var6.vcxproj" Id="5245e85e-fac7-4477-9818-7c9de6b324d1" />
+  <Project Path="var7/var7.vcxproj" Id="82ac4215-ddec-4d8c-9a2e-bcdb4dad1628" />
+  <Project Path="var8/var8.vcxproj" Id="f03d6567-f8e4-4515-ab51-0d2d8d9fc254" />
+</Solution>

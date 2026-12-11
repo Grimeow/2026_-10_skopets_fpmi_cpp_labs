@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="lab3_dinamic/lab3_dinamic.vcxproj" Id="abbf5f95-8c9e-4061-b7c2-f6b16934982b" />
+</Solution>

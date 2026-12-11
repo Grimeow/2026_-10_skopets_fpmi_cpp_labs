@@ -3,10 +3,10 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Task1/Task1.vcxproj" />
-  <Project Path="Task2/Task2.vcxproj" />
-  <Project Path="Task3/Task3.vcxproj" />
-  <Project Path="Task4/Task4.vcxproj" />
-  <Project Path="Task5/Task5.vcxproj" />
-  <Project Path="Task6/Task6.vcxproj" />
+  <Project Path="Task1/Task1.vcxproj" Id="7ee73858-55b3-4368-8ec6-02b5d0643dbf" />
+  <Project Path="Task2/Task2.vcxproj" Id="13309ed4-0605-4873-bf99-86e61d0945a4" />
+  <Project Path="Task3/Task3.vcxproj" Id="7f4acb1c-7141-49e2-856e-efacb41f30e6" />
+  <Project Path="Task4/Task4.vcxproj" Id="7e2a5906-304d-47da-b033-972c3a0389c2" />
+  <Project Path="Task5/Task5.vcxproj" Id="641a35bb-06ec-4cf0-b222-3919986268a8" />
+  <Project Path="Task6/Task6.vcxproj" Id="e631fde9-0a9e-4711-9fd8-317b575c90c6" />
 </Solution>

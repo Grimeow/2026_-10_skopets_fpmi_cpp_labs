@@ -27,8 +27,8 @@ TEST_CASE("Complex has constructors", "[oop_complex]") {
     }
     {
         INFO("user-defined ctors");
-        Complex a(1);
-        Check(a, std::complex<double>(1));
+        Complex re_(1);
+        Check(re_, std::complex<double>(1));
 
         Complex b(0, 1);
         Check(b, std::complex<double>(0, 1));
@@ -65,18 +65,18 @@ TEST_CASE("Basic methods", "[oop_complex]") {
 
 
 TEST_CASE("Copy correctness", "[oop_complex]") {
-    Complex a;
-    Complex b(a);
+    Complex re_;
+    Complex b(re_);
     b.Imag(1);
-    Check(a, std::complex<double>());
+    Check(re_, std::complex<double>());
     Check(b, std::complex<double>{0, 1});
 
     b = b;
     Check(b, std::complex<double>{0, 1});
-    a = b;
-    Check(a, std::complex<double>{0, 1});
+    re_ = b;
+    Check(re_, std::complex<double>{0, 1});
 
-    b = a;
+    b = re_;
     Check(b, std::complex<double>{0, 1});
     Complex c(b);
     Check(c, std::complex<double>{0, 1});

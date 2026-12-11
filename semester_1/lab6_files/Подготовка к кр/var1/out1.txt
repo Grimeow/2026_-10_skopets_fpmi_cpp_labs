@@ -1,0 +1,9 @@
+Madam, level, radar, Noon, php, civic, stats, Eye, racecar
+Madam: a
+level: e
+radar: a
+Noon: o
+civic: i
+stats: a
+Eye: e
+racecar: a

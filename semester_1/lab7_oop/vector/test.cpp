@@ -24,64 +24,64 @@ TEST_CASE("Fool", "[vector]") {
 TEST_CASE("Vector has constructors", "[vector]") {
     {
         INFO("default ctor");
-        Vector a;
-        REQUIRE(a.Size() == 0u);
+        Vector re_;
+        REQUIRE(re_.Size() == 0u);
     }
     {
         INFO("initializet_list ctor");
-        Vector a{1, 2, 3, 4};
-        Check(a, std::vector<int>{1, 2, 3, 4});
+        Vector re_{1, 2, 3, 4};
+        Check(re_, std::vector<int>{1, 2, 3, 4});
     }
     {
         INFO("size ctor");
-        Vector a(5);
-        Check(a, std::vector<int>(5));
+        Vector re_(5);
+        Check(re_, std::vector<int>(5));
     }
 }
 
 TEST_CASE("Basic methods", "[vector]") {
-    Vector a{1, 3, 5};
-    REQUIRE(a.Capacity() == 3u);
-    Check(a, std::vector<int>{1, 3, 5});
+    Vector re_{1, 3, 5};
+    REQUIRE(re_.Capacity() == 3u);
+    Check(re_, std::vector<int>{1, 3, 5});
 
-    a.PopBack();
-    Check(a, std::vector<int>{1, 3});
-    a.Clear();
-    REQUIRE(a.Capacity() == 3u);
-    Check(a, std::vector<int>());
+    re_.PopBack();
+    Check(re_, std::vector<int>{1, 3});
+    re_.Clear();
+    REQUIRE(re_.Capacity() == 3u);
+    Check(re_, std::vector<int>());
 
-    a.PushBack(6);
-    Check(a, std::vector<int>{6});
+    re_.PushBack(6);
+    Check(re_, std::vector<int>{6});
 
     Vector b{3, 4};
-    a.Swap(b);
-    Check(a, std::vector<int>{3, 4});
+    re_.Swap(b);
+    Check(re_, std::vector<int>{3, 4});
     Check(b, std::vector<int>{6});
 }
 
 TEST_CASE("Access with []", "[vector]") {
-    const Vector a{1, 2, 3};
-    REQUIRE(a[0] == 1);
-    REQUIRE(a.operator[](1) == 2);
-    REQUIRE(a[2] == 3);
-    Check(a, std::vector<int>{1, 2, 3});
+    const Vector re_{1, 2, 3};
+    REQUIRE(re_[0] == 1);
+    REQUIRE(re_.operator[](1) == 2);
+    REQUIRE(re_[2] == 3);
+    Check(re_, std::vector<int>{1, 2, 3});
 }
 
 TEST_CASE("Modifications with []", "[vector]") {
-    Vector a{3, 7, 8};
-    a[0] = 1;
-    a.operator[](1) = 2;
-    a[2] = 3;
-    Check(a, std::vector<int>{1, 2, 3});
+    Vector re_{3, 7, 8};
+    re_[0] = 1;
+    re_.operator[](1) = 2;
+    re_[2] = 3;
+    Check(re_, std::vector<int>{1, 2, 3});
 }
 
 TEST_CASE("At method", "[vector]") {
-    Vector a{1, 2, 5};
-    REQUIRE(a.At(1) == 2);
-    REQUIRE_THROWS_AS(a.At(3), std::out_of_range);
-    REQUIRE_THROWS_AS(a.At(10), std::out_of_range);
-    a.At(2) = 3;
-    Check(a, std::vector<int>{1, 2, 3});
+    Vector re_{1, 2, 5};
+    REQUIRE(re_.At(1) == 2);
+    REQUIRE_THROWS_AS(re_.At(3), std::out_of_range);
+    REQUIRE_THROWS_AS(re_.At(10), std::out_of_range);
+    re_.At(2) = 3;
+    Check(re_, std::vector<int>{1, 2, 3});
 
     const Vector b{1, 2, 3, 4, 5};
     REQUIRE_THROWS_AS(b.At(10), std::out_of_range);
@@ -108,38 +108,38 @@ TEST_CASE("Reallocations", "[vector]") {
 }
 
 TEST_CASE("Reserve", "[vector]") {
-    Vector a;
-    a.Reserve(5);
-    REQUIRE(a.Size() == 0u);
-    REQUIRE(a.Capacity() == 5u);
+    Vector re_;
+    re_.Reserve(5);
+    REQUIRE(re_.Size() == 0u);
+    REQUIRE(re_.Capacity() == 5u);
 
     for (int i = 0; i < 5; ++i) {
-        a.PushBack(i);
+        re_.PushBack(i);
     }
 
-    REQUIRE(a.Capacity() == 5u);
-    a.PushBack(4);
-    REQUIRE(a.Capacity() == 10u);
-    a.Reserve(3);
-    REQUIRE(a.Capacity() == 10u);
-    a.Clear();
-    REQUIRE(a.Size() == 0u);
-    REQUIRE(a.Capacity() == 10u);
+    REQUIRE(re_.Capacity() == 5u);
+    re_.PushBack(4);
+    REQUIRE(re_.Capacity() == 10u);
+    re_.Reserve(3);
+    REQUIRE(re_.Capacity() == 10u);
+    re_.Clear();
+    REQUIRE(re_.Size() == 0u);
+    REQUIRE(re_.Capacity() == 10u);
 }
 
 TEST_CASE("Copy correctness", "[vector]") {
-    Vector a;
-    Vector b(a);
+    Vector re_;
+    Vector b(re_);
     b.PushBack(1);
-    Check(a, std::vector<int>());
+    Check(re_, std::vector<int>());
     Check(b, std::vector<int>{1});
 
     b = b;
     Check(b, std::vector<int>{1});
-    a = b;
-    Check(a, std::vector<int>{1});
+    re_ = b;
+    Check(re_, std::vector<int>{1});
 
-    b = a;
+    b = re_;
     Check(b, std::vector<int>{1});
     Vector c(b);
     Check(c, std::vector<int>{1});

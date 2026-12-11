@@ -4,13 +4,13 @@
 
 class Complex {
 private:
-    double a;
-    double bi;
+    double re_;
+    double im_;
 
 public:
     Complex();
 
-    Complex(double a, double bi = 0.0);
+    Complex(double re_, double im_ = 0.0);
 
     Complex(const Complex& other);
 
@@ -38,7 +38,7 @@ public:
 
     double Real() const;
     double Imag() const;
-    void Real(double new_a);
-    void Imag(double new_bi);
+    void Real(double new_re);
+    void Imag(double new_im);
     double Abs() const;
     };

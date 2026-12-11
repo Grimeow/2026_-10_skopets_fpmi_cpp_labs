@@ -14,7 +14,7 @@ int main() {
         for (int i = 0; i < 4; i++) {
             int n = num % 10;
             new_num = n + new_num * 10;
-            num= num / 10;
+            num = num / 10;
         }
 
         if (new_num == original) {

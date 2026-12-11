@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="cos7x/cos7x.vcxproj" Id="cd352181-829f-4697-ac88-b346e9c53c55" />
+</Solution>
