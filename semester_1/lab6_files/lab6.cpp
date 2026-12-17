@@ -1,18 +1,17 @@
-﻿#include <iostream>
-#include <vector>
-#include <string>
 #include <algorithm>
-#include <fstream>
 #include <chrono>
 #include <ctime>
+#include <fstream>
 #include <iomanip>
-#include<stdexcept>
-
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
 std::time_t Now() {
 	auto now = std::chrono::system_clock::now();
 	return std::chrono::system_clock::to_time_t(now);
 }
-auto FormatTime(time_t time, bool is_utc_format) {
+auto FormatTime(std::time_t time, bool is_utc_format) {
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable: 4996)
@@ -31,150 +30,144 @@ auto FormatTime(time_t time, bool is_utc_format) {
 #pragma GCC diagnostic pop
 #endif
 }
-void WriteLog(const std::string& msg) {
-	std::ofstream log{ "log.txt", std::ios::app };
-	if (log.is_open()) {
-		log << FormatTime(Now(), false) << " | " << msg << '\n';
-	}
+void WriteLog(std::ostream& log, const std::string& msg) {
+	log << FormatTime(Now(), false) << " | " << msg << '\n';
 }
-bool isEmptyFile(std::ifstream& fin) {
+bool IsEmptyFile(std::ifstream& fin) {
 	return fin.peek() == EOF;
 }
-std::vector<std::string> ReadFromFiles(const std::string& filename) {
-	WriteLog("opening file \"" + filename +"\"");
-	std::ifstream fin{ filename };
-	if (!fin.is_open()) {
-		WriteLog("Error: file \"" + filename + "\" could not open");
-		throw "Error: file \"" + filename + "\" could not open";
+void CheckInputFile(const std::string& input_filename, std::ifstream& fin, std::ostream& log) {
+	if (!fin) {
+		std::string err = "Error: file \"" + input_filename + "\" could not open";
+		WriteLog(log, err);
+		throw std::runtime_error(err);
 	}
-	WriteLog("file \"" + filename + "\" has been opened successfully");
-	if (isEmptyFile(fin)){
-		WriteLog("Error: file \"" + filename + "\" is empty");
-		throw "Error: file \"" + filename + "\" is empty";
-	}
-	WriteLog("reading lines from \"" + filename + "\"");
-	std::vector<std::string> lines;
-	std::string line;
-	while (std::getline(fin, line)) {
-		lines.push_back(line);
-		WriteLog("got line: \"" + line + "\"");
-	}
-	return lines;
-}
-void StringToWordsArr(const std::string& line, const std::string& delimiter, std::vector<std::string>& container) {
-	size_t begin = line.find_first_not_of(delimiter, 0);
-	size_t end = line.find_first_of(delimiter, begin);
+	WriteLog(log, "file \"" + input_filename + "\" has been opened successfully");
 
-	while (end != std::string::npos) {
-		if (end != begin) {
-			container.push_back((line.substr(begin, end - begin)));
+	if (IsEmptyFile(fin)) {
+		std::string err = "Error: file \"" + input_filename + "\" is empty";
+		WriteLog(log, err);
+		throw std::runtime_error(err);
+	}
+}
+void LineToWords(const std::string& line, const std::string& delimiter, std::vector<std::string>& words) {
+	words.clear();
+	size_t begin = line.find_first_not_of(delimiter, 0);
+	while (begin != std::string::npos) {
+		size_t end = line.find_first_of(delimiter, begin);
+		if (end == std::string::npos) {
+			words.push_back(line.substr(begin));
+			break;
 		}
+		words.push_back(line.substr(begin, end - begin));
 		begin = line.find_first_not_of(delimiter, end);
-		end = line.find_first_of(delimiter, begin);
-	}
-	if (begin < line.size()) {
-		container.push_back(line.substr(begin));
 	}
 }
-void SortAscending(std::vector<std::string>& container) {
-	WriteLog("sort the words in ascending order");
-	std::sort(container.begin(), container.end(), [](std::string a, std::string b) {
-		if (a.size() == b.size()) {
-			return a < b;
-		}
-		return a.size() < b.size();
-		});
-	
+void SortWords(std::vector<std::string>& words, bool ascending, std::ostream& log) {
+	if (ascending) {
+		WriteLog(log, "sort the words in ascending order");
+		std::sort(words.begin(), words.end(), [](const std::string& a, const std::string& b) {
+			if (a.size() == b.size()) {
+				return a < b;
+			}
+			return a.size() < b.size();
+			});
+	}
+	else {
+		WriteLog(log, "we sort the words in descending order");
+		std::sort(words.begin(), words.end(), [](const std::string& a, const std::string& b) {
+			if (a.size() == b.size()) {
+				return a > b;
+			}
+			return a.size() > b.size();
+			});
+	}
 }
-void SortDescending(std::vector<std::string>& container) {
-	WriteLog("we sort the words in descending order");
-	std::sort(container.begin(), container.end(), [](std::string a, std::string b) {
-		if (a.size() == b.size()) {
-			return a > b;
-		}
-		return a.size() > b.size();
-		});
-}
-std::string ArrToString(const std::vector<std::string>& container) {
-	std::string result = "";
-	for (size_t i = 0; i < container.size(); i++) {
-		result += container[i];
-		if (i + 1 < container.size()) {
-			result += " ";
+void WriteWords(std::ostream& fout, const std::vector<std::string>& words) {
+	for (size_t i = 0; i < words.size(); ++i) {
+		fout << words[i];
+		if (i + 1 < words.size()) {
+			fout << ' ';
 		}
 	}
-	return result;
+	fout << '\n';
 }
-void WriteResultToFile(const std::string& filename, const std::vector<std::string>& result) {
-	WriteLog("opening file \"" + filename + "\"");
-	std::ofstream fout{ filename };
+void ProcessFiles(std::ifstream& fin, const std::string& output_filename, const std::string& delimiter, bool ascending, std::ostream& log) {
+	WriteLog(log, "opening file \"" + output_filename + "\"");
+	std::ofstream fout(output_filename);
 	if (!fout.is_open()) {
-		WriteLog("Error: \"" + filename + "\" could not open");
-		throw "Error: \"" + filename + "\" could not open";
+		std::string err = "Error: \"" + output_filename + "\" could not open";
+		WriteLog(log, err);
+		throw std::runtime_error(err);
 	}
-	WriteLog("file \"" + filename + "\" has been opened successfully");
-	WriteLog("writing result to \"" + filename + "\"");
-	for (auto& line : result){
-		fout << line << std::endl;
-    }
-	fout.close();
+	WriteLog(log, "file \"" + output_filename + "\" has been opened successfully");
+	WriteLog(log, "sorting lines to \"" + output_filename + "\"");
+
+	std::string line;
+	std::vector<std::string> words;
+
+	while (std::getline(fin, line)) {
+		LineToWords(line, delimiter, words);
+		if (!words.empty()) {
+			SortWords(words, ascending, log);
+			WriteWords(fout, words);
+			WriteLog(log, "processed line with " + std::to_string(words.size()) + " words");
+		}
+		else {
+			fout << '\n';
+			WriteLog(log, "processed empty line");
+		}
+	}
 }
 int main() {
-	std::string delimiter;
-	std::string answer_str;
-
-	std::ofstream clearLog("log.txt", std::ios::trunc);
-	clearLog.close();
-	
-	std::cout << "Введите какие символы будут являться разделителем: ";
-	getline(std::cin, delimiter);
-
-	std::cout << "Как сортировать? По возрастанию = 1, по убыванию = 2" << std::endl;
-	std::getline(std::cin, answer_str);
-	if (answer_str != "1" && answer_str != "2") {
-		WriteLog("error: wrong choice");
-		std::cout << "Нет такого варианта";
-		WriteLog("program has ended with code 1");
-		return 0;
+	std::ofstream log("log.txt", std::ios::out | std::ios::trunc);
+	if (!log.is_open()) {
+		std::cout << "Не удалось открыть log.txt\n";
+		return 1;
 	}
-	int answer = std::stoi(answer_str);
-
 	const std::string input_filename = "input.txt";
 	const std::string output_filename = "output.txt";
 
+	WriteLog(log, "opening file \"" + input_filename + "\"");
+	std::ifstream fin(input_filename);
 	try {
-		std::vector<std::string> result;
-		std::vector<std::string> lines = ReadFromFiles(input_filename);
-		for (auto& line : lines) {
-			std::vector<std::string> container;
-			StringToWordsArr(line, delimiter, container);
+		CheckInputFile(input_filename, fin, log);
+	}
+	catch (const std::exception& e) {
+		std::cout << e.what() << '\n';
+		WriteLog(log, "program has ended with code 1");
+		return 1;
+	}
 
-			if (!container.empty()) {
-				if (answer == 1) {
-					SortAscending(container);
-				}
-				else if (answer == 2) {
-					SortDescending(container);
-				}
-				std::string sorted_line = ArrToString(container);
-				result.push_back(sorted_line);
-				WriteLog("found line \"" + sorted_line + "\"");
-			}
-			else {
-				WriteLog("found line \"\"");
-				result.push_back("");
-			}
-		}
-		WriteResultToFile(output_filename, result);
-		WriteLog("program has ended with code 0");
-		std::cout << "Result has been successfully written to \"" << output_filename << "\"" << std::endl;
-	} catch (const std::string& msg) {
-		std::cout << msg << std::endl;
-		WriteLog("program has ended with code 1");
-	}catch (const char* msg) {
-		std::cout << msg << std::endl;
-		WriteLog("program has ended with code 1");
-		}
+	std::string delimiter;
+	std::cout << "Введите какие символы будут являться разделителем: ";
+	if (!std::getline(std::cin, delimiter)) {
+		WriteLog(log, "error: failed to read delimiter");
+		WriteLog(log, "program has ended with code 1");
+		return 1;
+	}
+
+	std::string answer_str;
+	std::cout << "Как сортировать? По возрастанию = 1, по убыванию = 2\n";
+	if (!std::getline(std::cin, answer_str) || (answer_str != "1" && answer_str != "2")) {
+		WriteLog(log, "error: wrong choice");
+		std::cout << "Нет такого варианта\n";
+		WriteLog(log, "program has ended with code 1");
+		return 1;
+	}
+
+	const bool ascending = (answer_str == "1");
+
+	try {
+		ProcessFiles(fin, output_filename, delimiter, ascending, log);
+		WriteLog(log, "program has ended with code 0");
+		std::cout << "Result has been successfully written to \"" << output_filename << "\"\n";
+	}
+	catch (const std::exception& e) {
+		std::cout << e.what() << '\n';
+		WriteLog(log, "program has ended with code 1");
+		return 1;
+	}
 
 	return 0;
 }
